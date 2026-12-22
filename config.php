@@ -10,11 +10,16 @@ session_start();
 
 
 
-const DB_HOST = 'db.fr-roub1.bengt.wasmernet.com';
-// Match the database already created in phpMyAdmin (the name contains a hyphen
-const DB_NAME = 'db_530a8a4e';
-const DB_USER = 'user_d074e7db';
-const DB_PASS = 'pw_NneJSHWCOGs4LzKyI6WepdfvV9xBzNmC';
+function env_value(string $key, string $fallback): string {
+    $value = getenv($key);
+    return $value === false || $value === '' ? $fallback : $value;
+}
+
+define('DB_HOST', env_value('DB_HOST', 'db.fr-roub1.bengt.wasmernet.com'));
+define('DB_PORT', env_value('DB_PORT', '20184'));
+define('DB_NAME', env_value('DB_NAME', 'db_530a8a4e'));
+define('DB_USER', env_value('DB_USER', 'user_d074e7db'));
+define('DB_PASS', env_value('DB_PASS', 'pw_NneJSHWCOGs4LzKyI6WepdfvV9xBzNmC'));
 const APP_NAME = 'Auto-Ylli';
 
 
@@ -24,10 +29,11 @@ static $pdo;
 if (!$pdo) {
 try {
 
-$pdo = new PDO('mysql:host='.DB_HOST.';dbname='.DB_NAME.';charset=utf8mb4', DB_USER, DB_PASS, [
+$pdo = new PDO('mysql:host='.DB_HOST.';port='.DB_PORT.';dbname='.DB_NAME.';charset=utf8mb4', DB_USER, DB_PASS, [
 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
 PDO::ATTR_EMULATE_PREPARES => false,
+PDO::ATTR_TIMEOUT => 5,
 ]);
 
 } catch (PDOException $exception) {
@@ -38,7 +44,7 @@ $mysqlError = (int)($exception->errorInfo[1] ?? 0);
 
 if (($exception->getCode() === '1049' || $mysqlError === 1049) && basename($_SERVER['PHP_SELF'] ?? '') !== 'install.php') {
 // Create the empty schema as well, so the installer can continue on first run.
-$server = new PDO('mysql:host='.DB_HOST.';charset=utf8mb4', DB_USER, DB_PASS, [
+$server = new PDO('mysql:host='.DB_HOST.';port='.DB_PORT.';charset=utf8mb4', DB_USER, DB_PASS, [
 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
 ]);
 
@@ -48,7 +54,11 @@ exit;
 
 }
 
-throw $exception;
+error_log('Database connection failed: '.$exception->getMessage());
+if (!headers_sent()) {
+    http_response_code(503);
+}
+exit('Shërbimi i bazës së të dhënave nuk është i disponueshëm. Kontaktoni administratorin.');
 
 }
 

@@ -194,7 +194,7 @@ $tab = $_GET['tab'] ?? 'overview';
                         <option value="Silver" selected>Silver</option>
                     </select>
                 </label>
-                <label>Fotoja e veturës<input name="photo" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required></label>
+                <label>Fotoja e veturës<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
                 <label><input type="checkbox" name="featured" value="1"> Shfaq si veturë të veçantë</label>
                 <label class="full-field">Përshkrimi<textarea name="description" rows="3"></textarea></label>
                 <button class="button button-gold">Ruaj veturën →</button>
