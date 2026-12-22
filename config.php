@@ -12,9 +12,9 @@ session_start();
 
 const DB_HOST = 'db.fr-roub1.bengt.wasmernet.com';
 // Match the database already created in phpMyAdmin (the name contains a hyphen
-const DB_NAME = 'db_5591e7bb';
-const DB_USER = 'user_808bd4d4';
-const DB_PASS = 'pw_FFwWMGKmySYXijREXAQdNfDSvgbMLAz7';
+const DB_NAME = 'db_530a8a4e';
+const DB_USER = 'user_d074e7db';
+const DB_PASS = 'pw_NneJSHWCOGs4LzKyI6WepdfvV9xBzNmC';
 const APP_NAME = 'Auto-Ylli';
 
 
