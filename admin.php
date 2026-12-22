@@ -162,7 +162,7 @@ $tab = $_GET['tab'] ?? 'overview';
                 <input type="hidden" name="action" value="add_car">
                 <input type="hidden" name="tab" value="cars">
 
-                <label>Marka<input name="brand" required maxlength="80"></label>
+                <label>Markat<input name="brand" required maxlength="80"></label>
                 <label>Modeli<input name="model" required maxlength="120"></label>
                 <label>Viti<input name="year" type="number" required min="1900" max="<?= (int)date('Y') + 1 ?>"></label>
                 <label>Çmimi (€)<input name="price" type="number" required min="0" step="0.01"></label>
